@@ -1,0 +1,11 @@
+services:
+  max-publisher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: max-publisher
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
